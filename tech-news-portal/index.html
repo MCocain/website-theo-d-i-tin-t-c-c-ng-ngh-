@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNews Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">⚡ TechNews Hub</div>
+    <p>Cổng tin tức công nghệ mini</p>
+
+    <button id="darkModeBtn" onclick="toggleDarkMode()">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <nav class="navbar">
+    <button onclick="loadDevNews('technology')">Công nghệ</button>
+    <button onclick="loadDevNews('programming')">Lập trình</button>
+    <button onclick="loadDevNews('ai')">AI</button>
+    <button onclick="loadDevNews('cybersecurity')">An ninh mạng</button>
+    <button onclick="loadHackerNews()">Hacker News</button>
+    <button onclick="showFavorites()">Tin yêu thích</button>
+  </nav>
+
+  <section class="filter-section">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức..." />
+      <button onclick="searchNews()">Tìm kiếm</button>
+    </div>
+
+    <div class="date-filter">
+      <label for="dateFilter">Lọc theo ngày:</label>
+      <select id="dateFilter" onchange="filterByDate()">
+        <option value="all">Tất cả</option>
+        <option value="today">Hôm nay</option>
+        <option value="7days">7 ngày gần đây</option>
+        <option value="30days">30 ngày gần đây</option>
+      </select>
+    </div>
+  </section>
+
+  <main>
+    <h2 id="categoryTitle">Tin công nghệ mới nhất</h2>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Đang tải dữ liệu...</p>
+    </div>
+
+    <section class="chart-section">
+      <h3>Biểu đồ số lượng tin theo nguồn</h3>
+      <div id="chartContainer" class="chart-container"></div>
+    </section>
+
+    <div id="newsContainer" class="news-container"></div>
+
+    <div class="pagination">
+      <button onclick="prevPage()">Trang trước</button>
+      <span id="pageInfo">Trang 1</span>
+      <button onclick="nextPage()">Trang sau</button>
+    </div>
+  </main>
+
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeDetail()">&times;</span>
+      <h2 id="detailTitle"></h2>
+      <p id="detailSource"></p>
+      <p id="detailDate"></p>
+      <p id="detailDescription"></p>
+      <a id="detailLink" href="#" target="_blank">Đọc bài viết gốc</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 TechNews Hub | Đồ án tích hợp dữ liệu ngoài</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
